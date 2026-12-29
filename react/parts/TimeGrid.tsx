@@ -61,7 +61,7 @@ export function TimeGrid({
           <div
             key={h}
             style={{ height: HOUR_HEIGHT }}
-            className="text-[10px] text-text-secondary text-right pr-2 -mt-2 pt-0"
+            className="text-[10px] text-text-secondary text-right pr-2 relative -top-2"
           >
             {h === 0 ? '' : `${String(h).padStart(2, '0')}:00`}
           </div>

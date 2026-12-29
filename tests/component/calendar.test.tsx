@@ -417,3 +417,13 @@ describe('useCalendarEngine', () => {
     vi.restoreAllMocks();
   });
 });
+
+describe('hour labels', () => {
+  // happens in the layout, which the test DOM does not have: a margin on every label adds up over the day, a relative shift does not.
+  it.each(['week', 'day', 'resource'] as const)('are not pulled up one after the other in the %s view', (view) => {
+    render(<Calendar events={[]} view={view} locale="en" resources={[{ id: 'a', name: 'A' }]} />);
+    const label = screen.getByText('09:00');
+    expect(label.className).not.toMatch(/(^| )-m[ty]-/);
+    expect(label.className).toMatch(/(^| )relative( |$)/);
+  });
+});

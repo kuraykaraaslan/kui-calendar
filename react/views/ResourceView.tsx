@@ -99,7 +99,7 @@ export function ResourceView({ date, events, resources, locale, today, workingHo
         <div className="shrink-0 w-14 border-r border-border bg-surface-base">
           <div className="h-0" aria-hidden="true" />
           {hours.map((h) => (
-            <div key={h} style={{ height: HOUR_HEIGHT }} className="text-[10px] text-text-secondary text-right pr-2 -mt-2 pt-0">
+            <div key={h} style={{ height: HOUR_HEIGHT }} className="text-[10px] text-text-secondary text-right pr-2 relative -top-2">
               {h === 0 ? '' : `${String(h).padStart(2, '0')}:00`}
             </div>
           ))}
